@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edith AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+
+<body>
+
+<div class="scan-line"></div>
+<div class="background-grid"></div>
+<div class="background-glow"></div>
+<div class="particles"></div>
+<div class="topbar">
+
+    <div class="logo">
+
+        <span class="logo-circle"></span>
+
+        <div>
+
+            <h2>EDITH OS</h2>
+
+            <p>Even Dead, I Am The Hero</p>
+
+        </div>
+
+    </div>
+
+    <div class="top-status">
+
+        <span>🟢 Local AI</span>
+
+        <span>Llama 3.2</span>
+
+    </div>
+
+</div>
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================= -->
+
+    <div class="sidebar" id="sidebar">
+
+        <div class="edith-brand">
+
+            <div class="edith-eye">
+
+        <div class="eye-center"></div>
+
+        </div>
+
+        <div>
+
+            <h2>EDITH</h2>
+
+            <p class="version">v1.0</p>
+
+        </div>
+
+    </div>
+
+        <p class="version">v1.0</p>
+
+        <hr>
+
+        <input
+            type="file"
+            id="pdfFile"
+            hidden>
+
+        <div class="upload-card"
+            onclick="document.getElementById('pdfFile').click()">
+
+        <div class="upload-icon">
+
+            📄
+
+        </div>
+
+        <h3>Upload Document</h3>
+
+        <p>
+
+            PDF • DOCX • TXT
+
+        </p>
+
+    </div>
+
+        <button onclick="uploadPDF()">📄 Upload PDF</button>
+
+        <button onclick="startChat()">
+
+        💬 New Chat
+
+        </button>
+
+        <button>🧠 Memory</button>
+
+        <button>🧮 Tools</button>
+
+        <button>⚙ Settings</button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- MAIN CHAT -->
+    <!-- ========================= -->
+<div class="chat-area" id="chatArea">
+
+    <!-- ========================= -->
+    <!-- LANDING SCREEN -->
+    <!-- ========================= -->
+
+    <div id="landingScreen">
+
+        <div class="header" id="hero">
+
+            <div class="ai-core">
+
+                <div class="ring ring1"></div>
+                <div class="ring ring2"></div>
+                <div class="ring ring3"></div>
+
+                <div class="scan-ring"></div>
+                <div class="pulse-ring"></div>
+                <div class="orbit-dot"></div>
+
+                <div class="core">
+                    <span>AI</span>
+                </div>
+
+            </div>
+
+            <h1>EDITH</h1>
+
+            <h3>Even Dead, I Am The Hero</h3>
+
+            <p>Artificial Intelligence Operating System</p>
+
+            <div class="system-grid">
+
+                <div>
+
+                    Memory
+
+                    <div class="miniBar">
+                        <div class="miniFill fillA"></div>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    Reasoning
+
+                    <div class="miniBar">
+                        <div class="miniFill fillB"></div>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    Language
+
+                    <div class="miniBar">
+                        <div class="miniFill fillC"></div>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    Vision
+
+                    <div class="miniBar">
+                        <div class="miniFill fillD"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Designed & Engineered by
+
+            </p>
+
+            <h4>
+
+                Rajab Ghufran
+
+            </h4>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- WORKSPACE -->
+    <!-- ========================= -->
+
+    <div id="workspace" class="hidden-workspace">
+
+        <div id="response"></div>
+
+        <div class="input-box">
+
+            <button class="icon-btn">📎</button>
+
+            <input
+                id="message"
+                placeholder="Ask Edith anything...">
+
+            <button class="icon-btn mic-btn">🎤</button>
+
+            <button
+                class="send-btn"
+                onclick="sendMessage()">
+
+                ➜
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ========================= -->
+    <!-- AI CORE STATUS -->
+    <!-- ========================= -->
+
+    <div class="status">
+
+        <h2>AI CORE</h2>
+
+        <div class="online">
+
+            <span class="dot"></span>
+
+            ONLINE
+
+        </div>
+
+        <div class="metric">
+
+            <span>Llama 3.2</span>
+
+            <div class="bar">
+                <div class="fill fill1"></div>
+            </div>
+
+        </div>
+
+        <div class="metric">
+
+            <span>LangGraph</span>
+
+            <div class="bar">
+                <div class="fill fill2"></div>
+            </div>
+
+        </div>
+
+        <div class="metric">
+
+            <span>Memory</span>
+
+            <div class="bar">
+                <div class="fill fill3"></div>
+            </div>
+
+        </div>
+
+        <div class="metric">
+
+            <span>RAG</span>
+
+            <div class="bar">
+                <div class="fill fill4"></div>
+            </div>
+
+        </div>
+
+        <div class="metric">
+
+            <span>Router</span>
+
+            <div class="bar">
+                <div class="fill fill5"></div>
+            </div>
+
+        </div>
+
+        <div class="metric">
+
+            <span>Tools</span>
+
+            <div class="bar">
+                <div class="fill fill6"></div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p><strong>Latency</strong> : 0.31 sec</p>
+
+        <p><strong>Model</strong> : Llama 3.2</p>
+
+        <p><strong>Creator</strong> : Rajab Ghufran</p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<div class="cursor-glow"></div>
+</body>
+
+</html>
+
